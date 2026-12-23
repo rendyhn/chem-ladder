@@ -76,7 +76,7 @@ python tools/i18n.py missing id  # strings still untranslated
 | `src/ladder.js` | Prerequisite links between topics and to Math Ladder and Physics Ladder, each with its reason. |
 | `src/core.js` | Random numbers, number formatting, formula builders, the translation system. |
 | `src/facts.js` | Fun facts shown on the home page, one per visit from a shuffled deck (Indonesian versions in `src/lang/id/facts.js`, same order). |
-| `src/subjects.js` | The four Ladder sites, for the subject menu in the top bar (it keeps the chosen language). |
+| `src/subjects.js` | The five Ladder sites, for the subject menu in the top bar (it keeps the chosen language). |
 | `src/glossary.js` | Bilingual glossary (English–Indonesian): term, definition and the topic that teaches it; shown at `#glossary`. |
 | `src/interactive.js` | Interactive figures: sliders that redraw a graph or diagram inside a lesson (`Ix(name, caption)`). |
 | `src/sw.js` | Service worker template; `build.py` writes `sw.js` with a new cache name on every build, so the site works offline once visited. |

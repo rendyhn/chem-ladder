@@ -77,6 +77,7 @@ const UI_EN = {
   subjPhysics: 'Physics',
   subjChem: 'Chemistry',
   subjGeo: 'Geography',
+  subjMandarin: 'Mandarin (in Indonesian)',
   showAnswer: 'Show answer',
   hideAnswer: 'Hide answer',
   answerColon: 'Answer:',
@@ -695,7 +696,7 @@ function toggleHint(btn, box, topicId) {
 }
 
 /* ---------------- the subject menu: jump to the other Ladder sites in the same language ---------------- */
-const SUBJ_KEY = { math: 'subjMath', physics: 'subjPhysics', chem: 'subjChem', geo: 'subjGeo' };
+const SUBJ_KEY = { math: 'subjMath', physics: 'subjPhysics', chem: 'subjChem', geo: 'subjGeo', mandarin: 'subjMandarin' };
 function renderSubjects() {
   const btn = $('#subj-btn'), menu = $('#subj-menu'); if (!btn) return;
   btn.setAttribute('aria-label', ui('subjects')); btn.title = ui('subjects');
