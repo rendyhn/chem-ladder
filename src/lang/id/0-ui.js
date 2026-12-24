@@ -58,6 +58,7 @@ addUI('id', {
   subjChem: R`Kimia`,
   subjGeo: R`Geografi`,
   subjMandarin: R`Bahasa Mandarin`,
+  subjKorean: R`Bahasa Korea`,
   showAnswer: R`Lihat jawaban`,
   hideAnswer: R`Sembunyikan jawaban`,
   answerColon: R`Jawaban:`,

@@ -77,7 +77,8 @@ const UI_EN = {
   subjPhysics: 'Physics',
   subjChem: 'Chemistry',
   subjGeo: 'Geography',
-  subjMandarin: 'Mandarin (in Indonesian)',
+  subjMandarin: 'Mandarin Chinese',
+  subjKorean: 'Korean',
   showAnswer: 'Show answer',
   hideAnswer: 'Hide answer',
   answerColon: 'Answer:',
@@ -696,12 +697,12 @@ function toggleHint(btn, box, topicId) {
 }
 
 /* ---------------- the subject menu: jump to the other Ladder sites in the same language ---------------- */
-const SUBJ_KEY = { math: 'subjMath', physics: 'subjPhysics', chem: 'subjChem', geo: 'subjGeo', mandarin: 'subjMandarin' };
+const SUBJ_KEY = { math: 'subjMath', physics: 'subjPhysics', chem: 'subjChem', geo: 'subjGeo', mandarin: 'subjMandarin', korean: 'subjKorean' };
 function renderSubjects() {
   const btn = $('#subj-btn'), menu = $('#subj-menu'); if (!btn) return;
   btn.setAttribute('aria-label', ui('subjects')); btn.title = ui('subjects');
-  const q = I18N.lang === 'en' ? '' : '?lang=' + I18N.lang;
-  menu.innerHTML = `<p class="subj-head">${esc(ui('subjects'))}</p>` + SUBJECTS.map(s => `<a class="subj-item" href="${s.id === SUBJECT ? '#' : s.url + q}"${s.id === SUBJECT ? ' aria-current="page"' : ''}>${s.logo}<span><b>${esc(s.name)}</b><small>${esc(ui(SUBJ_KEY[s.id]))}</small></span></a>`).join('');
+  const q = I18N.lang === 'en' ? '' : '?lang=' + I18N.lang, tail = s => s.en ? (I18N.lang === 'id' ? '' : 'en/') : q;
+  menu.innerHTML = `<p class="subj-head">${esc(ui('subjects'))}</p>` + SUBJECTS.map(s => `<a class="subj-item" href="${s.id === SUBJECT ? '#' : s.url + tail(s)}"${s.id === SUBJECT ? ' aria-current="page"' : ''}>${s.logo}<span><b>${esc(s.name)}</b><small>${esc(ui(SUBJ_KEY[s.id]))}</small></span></a>`).join('');
 }
 function setSubjOpen(open) { const b = $('#subj-btn'), m = $('#subj-menu'); if (!b) return; b.setAttribute('aria-expanded', String(open)); m.hidden = !open; }
 if ($('#subj-btn')) {
